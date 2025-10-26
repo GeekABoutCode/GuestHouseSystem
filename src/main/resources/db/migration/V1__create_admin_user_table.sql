@@ -1,0 +1,10 @@
+-- V1: Create admin_user table first (no dependencies)
+CREATE TABLE IF NOT EXISTS admin_user (
+    id BINARY(16) NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT pk_admin_user PRIMARY KEY (id)
+);
